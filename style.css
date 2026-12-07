@@ -1,143 +1,419 @@
+/* ==========================================================================
+   Periodic Table: pure HTML + CSS
+   1. Design tokens   2. Base   3. Header & filters   4. Table grid
+   5. Element tiles   6. Category colours   7. Filter highlight   8. Responsive
+   ========================================================================== */
 
-* {
-    box-sizing: border-box;
+/* 1. Design tokens -------------------------------------------------------- */
+:root {
+  --bg-primary: #f4f7fb;
+  --bg-surface: #ffffff;
+  --text-primary: #172033;
+  --text-muted: #4a5568;
+  --accent: #173b70;
+  --border: rgba(30, 50, 80, 0.18);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  --radius-sm: 6px;
+  --radius-pill: 999px;
+  --shadow-lift: 0 6px 16px rgba(23, 59, 112, 0.18);
+
+  /* Tile size scales with the viewport: the full table fits from about 1280px up
+     and scrolls inside its own region below that. */
+  --cell-w: clamp(54px, 5.1vw, 76px);
+  --cell-h: calc(var(--cell-w) * 1.28);
+  --gap: 4px;
+
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* Category colours (all pass WCAG AA with --text-primary) */
+  --c-alkali: #ffb8b8;
+  --c-alkaline: #ffd7a8;
+  --c-transition: #ffe9a8;
+  --c-post: #bde5ff;
+  --c-metalloid: #c8f0d0;
+  --c-nonmetal: #d6ecff;
+  --c-halogen: #d8ccff;
+  --c-noble: #ffc9ed;
+  --c-lanth: #c9f2ee;
+  --c-actin: #e7d2ff;
+}
+
+/* 2. Base ----------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-    margin: 0;
-    padding: 20px;
-    font-family: Arial, sans-serif;
-    background-color: #f4f7fb;
-    color: #172033;
-    text-align: center;
-    overflow-x: auto;
+  margin: 0;
+  padding: var(--space-6) var(--space-4) var(--space-8);
+  font-family: var(--font);
+  line-height: 1.5;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: hidden; /* the table scrolls inside .scroller, never the page */
+}
+
+a {
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-4);
+  top: -48px;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: #fff;
+  z-index: 10;
+  transition: top 0.15s var(--ease);
+}
+
+.skip-link:focus {
+  top: var(--space-2);
+}
+
+/* 3. Header & filters ----------------------------------------------------- */
+.site-header {
+  max-width: 760px;
+  margin: 0 auto var(--space-6);
+  text-align: center;
 }
 
 h1 {
-    color: #173b70;
-    margin-bottom: 30px;
+  margin: 0 0 var(--space-2);
+  font-size: clamp(1.6rem, 1.2rem + 2vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--accent);
+}
+
+.lede {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: clamp(0.95rem, 0.9rem + 0.3vw, 1.08rem);
 }
 
 h2 {
-    color: #173b70;
-    margin-top: 35px;
-    margin-bottom: 15px;
+  margin: var(--space-8) 0 var(--space-3);
+  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.4rem);
+  color: var(--accent);
+  text-align: center;
 }
 
-/* Main periodic table */
+h2 .range {
+  font-weight: 500;
+  font-size: 0.85em;
+  color: var(--text-muted);
+}
+
+.filters {
+  max-width: 1100px;
+  margin: 0 auto var(--space-6);
+}
+
+.filters fieldset {
+  min-width: 0; /* fieldsets default to min-content, which would stretch past the screen */
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.filters legend {
+  width: 100%;
+  margin-bottom: var(--space-3);
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 40px; /* comfortable touch target */
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  font-size: 0.875rem;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.15s var(--ease), box-shadow 0.15s var(--ease),
+    border-color 0.15s var(--ease);
+}
+
+.chip:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-lift);
+}
+
+/* The radio stays in the accessibility tree and keyboard order but is drawn by the chip. */
+.chip input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.chip:has(input:checked) {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  font-weight: 600;
+}
+
+.chip:has(input:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--swatch);
+  flex-shrink: 0;
+}
+
+/* 4. Table grid ----------------------------------------------------------- */
+.table-section {
+  max-width: 100%;
+}
+
+.scroller {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: var(--space-3) var(--space-1);
+  border-radius: var(--radius-sm);
+  -webkit-overflow-scrolling: touch;
+}
+
+.scroll-hint {
+  display: none;
+  margin: 0 0 var(--space-2);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.periodic-table,
+.special-row {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  width: max-content;
+}
+
 .periodic-table {
-    display: grid;
-    grid-template-columns: repeat(18, 65px);
-    grid-template-rows: repeat(7, 85px);
-    gap: 4px;
-    width: max-content;
-    margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(18, var(--cell-w));
+  grid-template-rows: repeat(7, var(--cell-h));
+  gap: var(--gap);
 }
 
-/* Each element box */
+.special-row {
+  display: flex;
+  gap: var(--gap);
+}
+
+/* 5. Element tiles -------------------------------------------------------- */
 .element {
-    border: 1px solid rgba(30, 50, 80, 0.2);
-    border-radius: 6px;
-    padding: 4px 2px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    transition: transform 0.2s;
+  position: relative;
+  width: var(--cell-w);
+  height: var(--cell-h);
+  padding: var(--space-1) 2px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--tile);
+  transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease),
+    opacity 0.2s var(--ease);
 }
 
 .element:hover {
-    transform: scale(1.08);
-    border: 2px solid #173b70;
-    cursor: pointer;
-    z-index: 1;
+  transform: scale(1.1);
+  box-shadow: var(--shadow-lift);
+  z-index: 1;
 }
 
 .element small {
-    font-size: 10px;
-    align-self: flex-start;
+  align-self: flex-start;
+  padding-left: 2px;
+  font-size: 10px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
 
 .element b {
-    font-size: 21px;
-    margin: 3px 0;
+  margin: 2px 0;
+  font-size: calc(var(--cell-w) * 0.32);
+  line-height: 1.1;
 }
 
 .element span {
-    font-size: 9px;
-    overflow-wrap: anywhere;
+  max-width: 100%;
+  font-size: 9px;
+  line-height: 1.15;
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 
-/* Different element colors */
-.alkali {
-    background-color: #ffb8b8;
+/* f-block placeholders link down to their rows */
+.element.placeholder {
+  border-style: dashed;
 }
 
-.alkaline {
-    background-color: #ffd7a8;
+.element.placeholder a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
 }
 
-.transition {
-    background-color: #ffe9a8;
+.element.placeholder b {
+  font-size: calc(var(--cell-w) * 0.2);
 }
 
-.post {
-    background-color: #bde5ff;
+/* 6. Category colours ----------------------------------------------------- */
+.alkali     { --tile: var(--c-alkali);     --swatch: var(--c-alkali); }
+.alkaline   { --tile: var(--c-alkaline);   --swatch: var(--c-alkaline); }
+.transition { --tile: var(--c-transition); --swatch: var(--c-transition); }
+.post       { --tile: var(--c-post);       --swatch: var(--c-post); }
+.metalloid  { --tile: var(--c-metalloid);  --swatch: var(--c-metalloid); }
+.nonmetal   { --tile: var(--c-nonmetal);   --swatch: var(--c-nonmetal); }
+.halogen    { --tile: var(--c-halogen);    --swatch: var(--c-halogen); }
+.noble      { --tile: var(--c-noble);      --swatch: var(--c-noble); }
+.lanth      { --tile: var(--c-lanth);      --swatch: var(--c-lanth); }
+.actin      { --tile: var(--c-actin);      --swatch: var(--c-actin); }
+
+/* 7. Filter highlight (CSS :has, no JavaScript) ---------------------------
+   Browsers without :has() simply show every tile at full strength. */
+body:has(.filters input:not([value="all"]):checked) .element {
+  opacity: 0.18;
 }
 
-.metalloid {
-    background-color: #c8f0d0;
+body:has(input[value="alkali"]:checked) .element.alkali,
+body:has(input[value="alkaline"]:checked) .element.alkaline,
+body:has(input[value="transition"]:checked) .element.transition,
+body:has(input[value="post"]:checked) .element.post,
+body:has(input[value="metalloid"]:checked) .element.metalloid,
+body:has(input[value="nonmetal"]:checked) .element.nonmetal,
+body:has(input[value="halogen"]:checked) .element.halogen,
+body:has(input[value="noble"]:checked) .element.noble,
+body:has(input[value="lanth"]:checked) .element.lanth,
+body:has(input[value="actin"]:checked) .element.actin {
+  opacity: 1;
+  box-shadow: 0 0 0 2px var(--accent);
 }
 
-.nonmetal {
-    background-color: #c9e5ff;
+/* Footer ------------------------------------------------------------------ */
+.site-footer {
+  margin-top: var(--space-8);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-align: center;
 }
 
-.halogen {
-    background-color: #d8ccff;
+/* 8. Responsive ----------------------------------------------------------- */
+@media (max-width: 1280px) {
+  .scroll-hint {
+    display: block;
+  }
+
+  .periodic-table,
+  .special-row {
+    margin: 0; /* start at the left edge so the scroll position is predictable */
+  }
 }
 
-.noble {
-    background-color: #ffc9ed;
-}
+@media (max-width: 600px) {
+  body {
+    padding: var(--space-4) var(--space-3) var(--space-6);
+  }
 
-.lanth {
-    background-color: #c9f2ee;
-}
+  /* One swipeable row of chips keeps the table near the top of the screen. */
+  .chips {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding: var(--space-1) var(--space-1) var(--space-2);
+    scrollbar-width: thin;
+  }
 
-.actin {
-    background-color: #e7d2ff;
-}
-
-/* Lanthanoids and Actinoids */
-.special-row {
-    display: flex;
-    justify-content: center;
-    gap: 4px;
-    width: max-content;
-    margin: 0 auto;
-}
-
-.special-row .element {
-    width: 65px;
-    height: 85px;
+  .chip {
     flex-shrink: 0;
+    font-size: 0.8rem;
+    padding: var(--space-1) var(--space-3);
+  }
 }
 
-/* Small screen support */
-@media (max-width: 700px) {
-    body {
-        padding: 15px 8px;
-    }
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 
-    h1 {
-        font-size: 24px;
-    }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
 
-    .periodic-table,
-    .special-row {
-        margin-left: 0;
-        margin-right: 0;
-    }
+@media print {
+  .filters,
+  .scroll-hint,
+  .skip-link {
+    display: none;
+  }
+
+  .scroller {
+    overflow: visible;
+  }
 }

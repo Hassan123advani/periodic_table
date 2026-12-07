@@ -1,340 +1,196 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Periodic Table</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Periodic Table of Elements: all 118 elements, colour-coded</title>
+  <meta name="description" content="An interactive periodic table of all 118 chemical elements, colour-coded by category with a filter for each group. Built with pure HTML and CSS.">
+  <meta name="theme-color" content="#173b70">
+  <meta name="author" content="Hassan Advani">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Periodic Table of Elements">
+  <meta property="og:description" content="All 118 elements, colour-coded by category. Pure HTML and CSS.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23173b70'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' fill='%23fff' text-anchor='middle'%3EPt%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <a class="skip-link" href="#table">Skip to the table</a>
 
+  <header class="site-header">
     <h1>Periodic Table of Elements</h1>
+    <p class="lede">All 118 elements, arranged by atomic number and colour-coded by category. Pick a category to highlight it.</p>
+  </header>
 
-    <div class="periodic-table">
+  <main>
+    <!-- Category filter: radio inputs drive the highlight with CSS :has(), so no JavaScript is needed. -->
+    <form class="filters">
+      <fieldset>
+        <legend id="filter-title">Highlight a category</legend>
+        <div class="chips">
+          <label class="chip all"><input type="radio" name="filter" value="all" checked>All elements</label>
+          <label class="chip alkali"><input type="radio" name="filter" value="alkali"><span class="swatch" aria-hidden="true"></span>Alkali metal</label>
+          <label class="chip alkaline"><input type="radio" name="filter" value="alkaline"><span class="swatch" aria-hidden="true"></span>Alkaline earth metal</label>
+          <label class="chip transition"><input type="radio" name="filter" value="transition"><span class="swatch" aria-hidden="true"></span>Transition metal</label>
+          <label class="chip post"><input type="radio" name="filter" value="post"><span class="swatch" aria-hidden="true"></span>Post-transition metal</label>
+          <label class="chip metalloid"><input type="radio" name="filter" value="metalloid"><span class="swatch" aria-hidden="true"></span>Metalloid</label>
+          <label class="chip nonmetal"><input type="radio" name="filter" value="nonmetal"><span class="swatch" aria-hidden="true"></span>Nonmetal</label>
+          <label class="chip halogen"><input type="radio" name="filter" value="halogen"><span class="swatch" aria-hidden="true"></span>Halogen</label>
+          <label class="chip noble"><input type="radio" name="filter" value="noble"><span class="swatch" aria-hidden="true"></span>Noble gas</label>
+          <label class="chip lanth"><input type="radio" name="filter" value="lanth"><span class="swatch" aria-hidden="true"></span>Lanthanoid</label>
+          <label class="chip actin"><input type="radio" name="filter" value="actin"><span class="swatch" aria-hidden="true"></span>Actinoid</label>
+        </div>
+      </fieldset>
+    </form>
 
-        <!-- Period 1 -->
-        <div class="element nonmetal" style="grid-column:1;grid-row:1">
-            <small>1</small><b>H</b><span>Hydrogen</span>
-        </div>
-        <div class="element noble" style="grid-column:18;grid-row:1">
-            <small>2</small><b>He</b><span>Helium</span>
-        </div>
+    <section class="table-section" aria-labelledby="main-title">
+      <h2 id="main-title" class="visually-hidden">Main table</h2>
+      <p class="scroll-hint" aria-hidden="true">Swipe sideways to see the whole table →</p>
+      <div class="scroller" id="table" tabindex="0" role="region" aria-label="Periodic table, scrollable">
+        <ol class="periodic-table">
+          <li class="element nonmetal" style="grid-column:1;grid-row:1" aria-label="Hydrogen, atomic number 1, nonmetal" title="Hydrogen, atomic number 1, nonmetal"><small aria-hidden="true">1</small><b aria-hidden="true">H</b><span aria-hidden="true">Hydrogen</span></li>
+          <li class="element noble" style="grid-column:18;grid-row:1" aria-label="Helium, atomic number 2, noble gas" title="Helium, atomic number 2, noble gas"><small aria-hidden="true">2</small><b aria-hidden="true">He</b><span aria-hidden="true">Helium</span></li>
+          <li class="element alkali" style="grid-column:1;grid-row:2" aria-label="Lithium, atomic number 3, alkali metal" title="Lithium, atomic number 3, alkali metal"><small aria-hidden="true">3</small><b aria-hidden="true">Li</b><span aria-hidden="true">Lithium</span></li>
+          <li class="element alkaline" style="grid-column:2;grid-row:2" aria-label="Beryllium, atomic number 4, alkaline earth metal" title="Beryllium, atomic number 4, alkaline earth metal"><small aria-hidden="true">4</small><b aria-hidden="true">Be</b><span aria-hidden="true">Beryllium</span></li>
+          <li class="element metalloid" style="grid-column:13;grid-row:2" aria-label="Boron, atomic number 5, metalloid" title="Boron, atomic number 5, metalloid"><small aria-hidden="true">5</small><b aria-hidden="true">B</b><span aria-hidden="true">Boron</span></li>
+          <li class="element nonmetal" style="grid-column:14;grid-row:2" aria-label="Carbon, atomic number 6, nonmetal" title="Carbon, atomic number 6, nonmetal"><small aria-hidden="true">6</small><b aria-hidden="true">C</b><span aria-hidden="true">Carbon</span></li>
+          <li class="element nonmetal" style="grid-column:15;grid-row:2" aria-label="Nitrogen, atomic number 7, nonmetal" title="Nitrogen, atomic number 7, nonmetal"><small aria-hidden="true">7</small><b aria-hidden="true">N</b><span aria-hidden="true">Nitrogen</span></li>
+          <li class="element nonmetal" style="grid-column:16;grid-row:2" aria-label="Oxygen, atomic number 8, nonmetal" title="Oxygen, atomic number 8, nonmetal"><small aria-hidden="true">8</small><b aria-hidden="true">O</b><span aria-hidden="true">Oxygen</span></li>
+          <li class="element halogen" style="grid-column:17;grid-row:2" aria-label="Fluorine, atomic number 9, halogen" title="Fluorine, atomic number 9, halogen"><small aria-hidden="true">9</small><b aria-hidden="true">F</b><span aria-hidden="true">Fluorine</span></li>
+          <li class="element noble" style="grid-column:18;grid-row:2" aria-label="Neon, atomic number 10, noble gas" title="Neon, atomic number 10, noble gas"><small aria-hidden="true">10</small><b aria-hidden="true">Ne</b><span aria-hidden="true">Neon</span></li>
+          <li class="element alkali" style="grid-column:1;grid-row:3" aria-label="Sodium, atomic number 11, alkali metal" title="Sodium, atomic number 11, alkali metal"><small aria-hidden="true">11</small><b aria-hidden="true">Na</b><span aria-hidden="true">Sodium</span></li>
+          <li class="element alkaline" style="grid-column:2;grid-row:3" aria-label="Magnesium, atomic number 12, alkaline earth metal" title="Magnesium, atomic number 12, alkaline earth metal"><small aria-hidden="true">12</small><b aria-hidden="true">Mg</b><span aria-hidden="true">Magnesium</span></li>
+          <li class="element post" style="grid-column:13;grid-row:3" aria-label="Aluminium, atomic number 13, post-transition metal" title="Aluminium, atomic number 13, post-transition metal"><small aria-hidden="true">13</small><b aria-hidden="true">Al</b><span aria-hidden="true">Aluminium</span></li>
+          <li class="element metalloid" style="grid-column:14;grid-row:3" aria-label="Silicon, atomic number 14, metalloid" title="Silicon, atomic number 14, metalloid"><small aria-hidden="true">14</small><b aria-hidden="true">Si</b><span aria-hidden="true">Silicon</span></li>
+          <li class="element nonmetal" style="grid-column:15;grid-row:3" aria-label="Phosphorus, atomic number 15, nonmetal" title="Phosphorus, atomic number 15, nonmetal"><small aria-hidden="true">15</small><b aria-hidden="true">P</b><span aria-hidden="true">Phosphorus</span></li>
+          <li class="element nonmetal" style="grid-column:16;grid-row:3" aria-label="Sulfur, atomic number 16, nonmetal" title="Sulfur, atomic number 16, nonmetal"><small aria-hidden="true">16</small><b aria-hidden="true">S</b><span aria-hidden="true">Sulfur</span></li>
+          <li class="element halogen" style="grid-column:17;grid-row:3" aria-label="Chlorine, atomic number 17, halogen" title="Chlorine, atomic number 17, halogen"><small aria-hidden="true">17</small><b aria-hidden="true">Cl</b><span aria-hidden="true">Chlorine</span></li>
+          <li class="element noble" style="grid-column:18;grid-row:3" aria-label="Argon, atomic number 18, noble gas" title="Argon, atomic number 18, noble gas"><small aria-hidden="true">18</small><b aria-hidden="true">Ar</b><span aria-hidden="true">Argon</span></li>
+          <li class="element alkali" style="grid-column:1;grid-row:4" aria-label="Potassium, atomic number 19, alkali metal" title="Potassium, atomic number 19, alkali metal"><small aria-hidden="true">19</small><b aria-hidden="true">K</b><span aria-hidden="true">Potassium</span></li>
+          <li class="element alkaline" style="grid-column:2;grid-row:4" aria-label="Calcium, atomic number 20, alkaline earth metal" title="Calcium, atomic number 20, alkaline earth metal"><small aria-hidden="true">20</small><b aria-hidden="true">Ca</b><span aria-hidden="true">Calcium</span></li>
+          <li class="element transition" style="grid-column:3;grid-row:4" aria-label="Scandium, atomic number 21, transition metal" title="Scandium, atomic number 21, transition metal"><small aria-hidden="true">21</small><b aria-hidden="true">Sc</b><span aria-hidden="true">Scandium</span></li>
+          <li class="element transition" style="grid-column:4;grid-row:4" aria-label="Titanium, atomic number 22, transition metal" title="Titanium, atomic number 22, transition metal"><small aria-hidden="true">22</small><b aria-hidden="true">Ti</b><span aria-hidden="true">Titanium</span></li>
+          <li class="element transition" style="grid-column:5;grid-row:4" aria-label="Vanadium, atomic number 23, transition metal" title="Vanadium, atomic number 23, transition metal"><small aria-hidden="true">23</small><b aria-hidden="true">V</b><span aria-hidden="true">Vanadium</span></li>
+          <li class="element transition" style="grid-column:6;grid-row:4" aria-label="Chromium, atomic number 24, transition metal" title="Chromium, atomic number 24, transition metal"><small aria-hidden="true">24</small><b aria-hidden="true">Cr</b><span aria-hidden="true">Chromium</span></li>
+          <li class="element transition" style="grid-column:7;grid-row:4" aria-label="Manganese, atomic number 25, transition metal" title="Manganese, atomic number 25, transition metal"><small aria-hidden="true">25</small><b aria-hidden="true">Mn</b><span aria-hidden="true">Manganese</span></li>
+          <li class="element transition" style="grid-column:8;grid-row:4" aria-label="Iron, atomic number 26, transition metal" title="Iron, atomic number 26, transition metal"><small aria-hidden="true">26</small><b aria-hidden="true">Fe</b><span aria-hidden="true">Iron</span></li>
+          <li class="element transition" style="grid-column:9;grid-row:4" aria-label="Cobalt, atomic number 27, transition metal" title="Cobalt, atomic number 27, transition metal"><small aria-hidden="true">27</small><b aria-hidden="true">Co</b><span aria-hidden="true">Cobalt</span></li>
+          <li class="element transition" style="grid-column:10;grid-row:4" aria-label="Nickel, atomic number 28, transition metal" title="Nickel, atomic number 28, transition metal"><small aria-hidden="true">28</small><b aria-hidden="true">Ni</b><span aria-hidden="true">Nickel</span></li>
+          <li class="element transition" style="grid-column:11;grid-row:4" aria-label="Copper, atomic number 29, transition metal" title="Copper, atomic number 29, transition metal"><small aria-hidden="true">29</small><b aria-hidden="true">Cu</b><span aria-hidden="true">Copper</span></li>
+          <li class="element transition" style="grid-column:12;grid-row:4" aria-label="Zinc, atomic number 30, transition metal" title="Zinc, atomic number 30, transition metal"><small aria-hidden="true">30</small><b aria-hidden="true">Zn</b><span aria-hidden="true">Zinc</span></li>
+          <li class="element post" style="grid-column:13;grid-row:4" aria-label="Gallium, atomic number 31, post-transition metal" title="Gallium, atomic number 31, post-transition metal"><small aria-hidden="true">31</small><b aria-hidden="true">Ga</b><span aria-hidden="true">Gallium</span></li>
+          <li class="element metalloid" style="grid-column:14;grid-row:4" aria-label="Germanium, atomic number 32, metalloid" title="Germanium, atomic number 32, metalloid"><small aria-hidden="true">32</small><b aria-hidden="true">Ge</b><span aria-hidden="true">Germanium</span></li>
+          <li class="element metalloid" style="grid-column:15;grid-row:4" aria-label="Arsenic, atomic number 33, metalloid" title="Arsenic, atomic number 33, metalloid"><small aria-hidden="true">33</small><b aria-hidden="true">As</b><span aria-hidden="true">Arsenic</span></li>
+          <li class="element nonmetal" style="grid-column:16;grid-row:4" aria-label="Selenium, atomic number 34, nonmetal" title="Selenium, atomic number 34, nonmetal"><small aria-hidden="true">34</small><b aria-hidden="true">Se</b><span aria-hidden="true">Selenium</span></li>
+          <li class="element halogen" style="grid-column:17;grid-row:4" aria-label="Bromine, atomic number 35, halogen" title="Bromine, atomic number 35, halogen"><small aria-hidden="true">35</small><b aria-hidden="true">Br</b><span aria-hidden="true">Bromine</span></li>
+          <li class="element noble" style="grid-column:18;grid-row:4" aria-label="Krypton, atomic number 36, noble gas" title="Krypton, atomic number 36, noble gas"><small aria-hidden="true">36</small><b aria-hidden="true">Kr</b><span aria-hidden="true">Krypton</span></li>
+          <li class="element alkali" style="grid-column:1;grid-row:5" aria-label="Rubidium, atomic number 37, alkali metal" title="Rubidium, atomic number 37, alkali metal"><small aria-hidden="true">37</small><b aria-hidden="true">Rb</b><span aria-hidden="true">Rubidium</span></li>
+          <li class="element alkaline" style="grid-column:2;grid-row:5" aria-label="Strontium, atomic number 38, alkaline earth metal" title="Strontium, atomic number 38, alkaline earth metal"><small aria-hidden="true">38</small><b aria-hidden="true">Sr</b><span aria-hidden="true">Strontium</span></li>
+          <li class="element transition" style="grid-column:3;grid-row:5" aria-label="Yttrium, atomic number 39, transition metal" title="Yttrium, atomic number 39, transition metal"><small aria-hidden="true">39</small><b aria-hidden="true">Y</b><span aria-hidden="true">Yttrium</span></li>
+          <li class="element transition" style="grid-column:4;grid-row:5" aria-label="Zirconium, atomic number 40, transition metal" title="Zirconium, atomic number 40, transition metal"><small aria-hidden="true">40</small><b aria-hidden="true">Zr</b><span aria-hidden="true">Zirconium</span></li>
+          <li class="element transition" style="grid-column:5;grid-row:5" aria-label="Niobium, atomic number 41, transition metal" title="Niobium, atomic number 41, transition metal"><small aria-hidden="true">41</small><b aria-hidden="true">Nb</b><span aria-hidden="true">Niobium</span></li>
+          <li class="element transition" style="grid-column:6;grid-row:5" aria-label="Molybdenum, atomic number 42, transition metal" title="Molybdenum, atomic number 42, transition metal"><small aria-hidden="true">42</small><b aria-hidden="true">Mo</b><span aria-hidden="true">Molybdenum</span></li>
+          <li class="element transition" style="grid-column:7;grid-row:5" aria-label="Technetium, atomic number 43, transition metal" title="Technetium, atomic number 43, transition metal"><small aria-hidden="true">43</small><b aria-hidden="true">Tc</b><span aria-hidden="true">Technetium</span></li>
+          <li class="element transition" style="grid-column:8;grid-row:5" aria-label="Ruthenium, atomic number 44, transition metal" title="Ruthenium, atomic number 44, transition metal"><small aria-hidden="true">44</small><b aria-hidden="true">Ru</b><span aria-hidden="true">Ruthenium</span></li>
+          <li class="element transition" style="grid-column:9;grid-row:5" aria-label="Rhodium, atomic number 45, transition metal" title="Rhodium, atomic number 45, transition metal"><small aria-hidden="true">45</small><b aria-hidden="true">Rh</b><span aria-hidden="true">Rhodium</span></li>
+          <li class="element transition" style="grid-column:10;grid-row:5" aria-label="Palladium, atomic number 46, transition metal" title="Palladium, atomic number 46, transition metal"><small aria-hidden="true">46</small><b aria-hidden="true">Pd</b><span aria-hidden="true">Palladium</span></li>
+          <li class="element transition" style="grid-column:11;grid-row:5" aria-label="Silver, atomic number 47, transition metal" title="Silver, atomic number 47, transition metal"><small aria-hidden="true">47</small><b aria-hidden="true">Ag</b><span aria-hidden="true">Silver</span></li>
+          <li class="element transition" style="grid-column:12;grid-row:5" aria-label="Cadmium, atomic number 48, transition metal" title="Cadmium, atomic number 48, transition metal"><small aria-hidden="true">48</small><b aria-hidden="true">Cd</b><span aria-hidden="true">Cadmium</span></li>
+          <li class="element post" style="grid-column:13;grid-row:5" aria-label="Indium, atomic number 49, post-transition metal" title="Indium, atomic number 49, post-transition metal"><small aria-hidden="true">49</small><b aria-hidden="true">In</b><span aria-hidden="true">Indium</span></li>
+          <li class="element post" style="grid-column:14;grid-row:5" aria-label="Tin, atomic number 50, post-transition metal" title="Tin, atomic number 50, post-transition metal"><small aria-hidden="true">50</small><b aria-hidden="true">Sn</b><span aria-hidden="true">Tin</span></li>
+          <li class="element metalloid" style="grid-column:15;grid-row:5" aria-label="Antimony, atomic number 51, metalloid" title="Antimony, atomic number 51, metalloid"><small aria-hidden="true">51</small><b aria-hidden="true">Sb</b><span aria-hidden="true">Antimony</span></li>
+          <li class="element metalloid" style="grid-column:16;grid-row:5" aria-label="Tellurium, atomic number 52, metalloid" title="Tellurium, atomic number 52, metalloid"><small aria-hidden="true">52</small><b aria-hidden="true">Te</b><span aria-hidden="true">Tellurium</span></li>
+          <li class="element halogen" style="grid-column:17;grid-row:5" aria-label="Iodine, atomic number 53, halogen" title="Iodine, atomic number 53, halogen"><small aria-hidden="true">53</small><b aria-hidden="true">I</b><span aria-hidden="true">Iodine</span></li>
+          <li class="element noble" style="grid-column:18;grid-row:5" aria-label="Xenon, atomic number 54, noble gas" title="Xenon, atomic number 54, noble gas"><small aria-hidden="true">54</small><b aria-hidden="true">Xe</b><span aria-hidden="true">Xenon</span></li>
+          <li class="element alkali" style="grid-column:1;grid-row:6" aria-label="Cesium, atomic number 55, alkali metal" title="Cesium, atomic number 55, alkali metal"><small aria-hidden="true">55</small><b aria-hidden="true">Cs</b><span aria-hidden="true">Cesium</span></li>
+          <li class="element alkaline" style="grid-column:2;grid-row:6" aria-label="Barium, atomic number 56, alkaline earth metal" title="Barium, atomic number 56, alkaline earth metal"><small aria-hidden="true">56</small><b aria-hidden="true">Ba</b><span aria-hidden="true">Barium</span></li>
+          <li class="element lanth placeholder" style="grid-column:3;grid-row:6"><a href="#lanthanoids" aria-label="Lanthanoids, atomic numbers 57 to 71: jump to row"><small>57–71</small><b>La–Lu</b><span>Lanthanoids</span></a></li>
+          <li class="element transition" style="grid-column:4;grid-row:6" aria-label="Hafnium, atomic number 72, transition metal" title="Hafnium, atomic number 72, transition metal"><small aria-hidden="true">72</small><b aria-hidden="true">Hf</b><span aria-hidden="true">Hafnium</span></li>
+          <li class="element transition" style="grid-column:5;grid-row:6" aria-label="Tantalum, atomic number 73, transition metal" title="Tantalum, atomic number 73, transition metal"><small aria-hidden="true">73</small><b aria-hidden="true">Ta</b><span aria-hidden="true">Tantalum</span></li>
+          <li class="element transition" style="grid-column:6;grid-row:6" aria-label="Tungsten, atomic number 74, transition metal" title="Tungsten, atomic number 74, transition metal"><small aria-hidden="true">74</small><b aria-hidden="true">W</b><span aria-hidden="true">Tungsten</span></li>
+          <li class="element transition" style="grid-column:7;grid-row:6" aria-label="Rhenium, atomic number 75, transition metal" title="Rhenium, atomic number 75, transition metal"><small aria-hidden="true">75</small><b aria-hidden="true">Re</b><span aria-hidden="true">Rhenium</span></li>
+          <li class="element transition" style="grid-column:8;grid-row:6" aria-label="Osmium, atomic number 76, transition metal" title="Osmium, atomic number 76, transition metal"><small aria-hidden="true">76</small><b aria-hidden="true">Os</b><span aria-hidden="true">Osmium</span></li>
+          <li class="element transition" style="grid-column:9;grid-row:6" aria-label="Iridium, atomic number 77, transition metal" title="Iridium, atomic number 77, transition metal"><small aria-hidden="true">77</small><b aria-hidden="true">Ir</b><span aria-hidden="true">Iridium</span></li>
+          <li class="element transition" style="grid-column:10;grid-row:6" aria-label="Platinum, atomic number 78, transition metal" title="Platinum, atomic number 78, transition metal"><small aria-hidden="true">78</small><b aria-hidden="true">Pt</b><span aria-hidden="true">Platinum</span></li>
+          <li class="element transition" style="grid-column:11;grid-row:6" aria-label="Gold, atomic number 79, transition metal" title="Gold, atomic number 79, transition metal"><small aria-hidden="true">79</small><b aria-hidden="true">Au</b><span aria-hidden="true">Gold</span></li>
+          <li class="element transition" style="grid-column:12;grid-row:6" aria-label="Mercury, atomic number 80, transition metal" title="Mercury, atomic number 80, transition metal"><small aria-hidden="true">80</small><b aria-hidden="true">Hg</b><span aria-hidden="true">Mercury</span></li>
+          <li class="element post" style="grid-column:13;grid-row:6" aria-label="Thallium, atomic number 81, post-transition metal" title="Thallium, atomic number 81, post-transition metal"><small aria-hidden="true">81</small><b aria-hidden="true">Tl</b><span aria-hidden="true">Thallium</span></li>
+          <li class="element post" style="grid-column:14;grid-row:6" aria-label="Lead, atomic number 82, post-transition metal" title="Lead, atomic number 82, post-transition metal"><small aria-hidden="true">82</small><b aria-hidden="true">Pb</b><span aria-hidden="true">Lead</span></li>
+          <li class="element post" style="grid-column:15;grid-row:6" aria-label="Bismuth, atomic number 83, post-transition metal" title="Bismuth, atomic number 83, post-transition metal"><small aria-hidden="true">83</small><b aria-hidden="true">Bi</b><span aria-hidden="true">Bismuth</span></li>
+          <li class="element post" style="grid-column:16;grid-row:6" aria-label="Polonium, atomic number 84, post-transition metal" title="Polonium, atomic number 84, post-transition metal"><small aria-hidden="true">84</small><b aria-hidden="true">Po</b><span aria-hidden="true">Polonium</span></li>
+          <li class="element halogen" style="grid-column:17;grid-row:6" aria-label="Astatine, atomic number 85, halogen" title="Astatine, atomic number 85, halogen"><small aria-hidden="true">85</small><b aria-hidden="true">At</b><span aria-hidden="true">Astatine</span></li>
+          <li class="element noble" style="grid-column:18;grid-row:6" aria-label="Radon, atomic number 86, noble gas" title="Radon, atomic number 86, noble gas"><small aria-hidden="true">86</small><b aria-hidden="true">Rn</b><span aria-hidden="true">Radon</span></li>
+          <li class="element alkali" style="grid-column:1;grid-row:7" aria-label="Francium, atomic number 87, alkali metal" title="Francium, atomic number 87, alkali metal"><small aria-hidden="true">87</small><b aria-hidden="true">Fr</b><span aria-hidden="true">Francium</span></li>
+          <li class="element alkaline" style="grid-column:2;grid-row:7" aria-label="Radium, atomic number 88, alkaline earth metal" title="Radium, atomic number 88, alkaline earth metal"><small aria-hidden="true">88</small><b aria-hidden="true">Ra</b><span aria-hidden="true">Radium</span></li>
+          <li class="element actin placeholder" style="grid-column:3;grid-row:7"><a href="#actinoids" aria-label="Actinoids, atomic numbers 89 to 103: jump to row"><small>89–103</small><b>Ac–Lr</b><span>Actinoids</span></a></li>
+          <li class="element transition" style="grid-column:4;grid-row:7" aria-label="Rutherfordium, atomic number 104, transition metal" title="Rutherfordium, atomic number 104, transition metal"><small aria-hidden="true">104</small><b aria-hidden="true">Rf</b><span aria-hidden="true">Rutherfordium</span></li>
+          <li class="element transition" style="grid-column:5;grid-row:7" aria-label="Dubnium, atomic number 105, transition metal" title="Dubnium, atomic number 105, transition metal"><small aria-hidden="true">105</small><b aria-hidden="true">Db</b><span aria-hidden="true">Dubnium</span></li>
+          <li class="element transition" style="grid-column:6;grid-row:7" aria-label="Seaborgium, atomic number 106, transition metal" title="Seaborgium, atomic number 106, transition metal"><small aria-hidden="true">106</small><b aria-hidden="true">Sg</b><span aria-hidden="true">Seaborgium</span></li>
+          <li class="element transition" style="grid-column:7;grid-row:7" aria-label="Bohrium, atomic number 107, transition metal" title="Bohrium, atomic number 107, transition metal"><small aria-hidden="true">107</small><b aria-hidden="true">Bh</b><span aria-hidden="true">Bohrium</span></li>
+          <li class="element transition" style="grid-column:8;grid-row:7" aria-label="Hassium, atomic number 108, transition metal" title="Hassium, atomic number 108, transition metal"><small aria-hidden="true">108</small><b aria-hidden="true">Hs</b><span aria-hidden="true">Hassium</span></li>
+          <li class="element transition" style="grid-column:9;grid-row:7" aria-label="Meitnerium, atomic number 109, transition metal" title="Meitnerium, atomic number 109, transition metal"><small aria-hidden="true">109</small><b aria-hidden="true">Mt</b><span aria-hidden="true">Meitnerium</span></li>
+          <li class="element transition" style="grid-column:10;grid-row:7" aria-label="Darmstadtium, atomic number 110, transition metal" title="Darmstadtium, atomic number 110, transition metal"><small aria-hidden="true">110</small><b aria-hidden="true">Ds</b><span aria-hidden="true">Darmstadtium</span></li>
+          <li class="element transition" style="grid-column:11;grid-row:7" aria-label="Roentgenium, atomic number 111, transition metal" title="Roentgenium, atomic number 111, transition metal"><small aria-hidden="true">111</small><b aria-hidden="true">Rg</b><span aria-hidden="true">Roentgenium</span></li>
+          <li class="element transition" style="grid-column:12;grid-row:7" aria-label="Copernicium, atomic number 112, transition metal" title="Copernicium, atomic number 112, transition metal"><small aria-hidden="true">112</small><b aria-hidden="true">Cn</b><span aria-hidden="true">Copernicium</span></li>
+          <li class="element post" style="grid-column:13;grid-row:7" aria-label="Nihonium, atomic number 113, post-transition metal" title="Nihonium, atomic number 113, post-transition metal"><small aria-hidden="true">113</small><b aria-hidden="true">Nh</b><span aria-hidden="true">Nihonium</span></li>
+          <li class="element post" style="grid-column:14;grid-row:7" aria-label="Flerovium, atomic number 114, post-transition metal" title="Flerovium, atomic number 114, post-transition metal"><small aria-hidden="true">114</small><b aria-hidden="true">Fl</b><span aria-hidden="true">Flerovium</span></li>
+          <li class="element post" style="grid-column:15;grid-row:7" aria-label="Moscovium, atomic number 115, post-transition metal" title="Moscovium, atomic number 115, post-transition metal"><small aria-hidden="true">115</small><b aria-hidden="true">Mc</b><span aria-hidden="true">Moscovium</span></li>
+          <li class="element post" style="grid-column:16;grid-row:7" aria-label="Livermorium, atomic number 116, post-transition metal" title="Livermorium, atomic number 116, post-transition metal"><small aria-hidden="true">116</small><b aria-hidden="true">Lv</b><span aria-hidden="true">Livermorium</span></li>
+          <li class="element halogen" style="grid-column:17;grid-row:7" aria-label="Tennessine, atomic number 117, halogen" title="Tennessine, atomic number 117, halogen"><small aria-hidden="true">117</small><b aria-hidden="true">Ts</b><span aria-hidden="true">Tennessine</span></li>
+          <li class="element noble" style="grid-column:18;grid-row:7" aria-label="Oganesson, atomic number 118, noble gas" title="Oganesson, atomic number 118, noble gas"><small aria-hidden="true">118</small><b aria-hidden="true">Og</b><span aria-hidden="true">Oganesson</span></li>
+        </ol>
+      </div>
+    </section>
 
-        <!-- Period 2 -->
-        <div class="element alkali" style="grid-column:1;grid-row:2">
-            <small>3</small><b>Li</b><span>Lithium</span>
-        </div>
-        <div class="element alkaline" style="grid-column:2;grid-row:2">
-            <small>4</small><b>Be</b><span>Beryllium</span>
-        </div>
-        <div class="element metalloid" style="grid-column:13;grid-row:2">
-            <small>5</small><b>B</b><span>Boron</span>
-        </div>
-        <div class="element nonmetal" style="grid-column:14;grid-row:2">
-            <small>6</small><b>C</b><span>Carbon</span>
-        </div>
-        <div class="element nonmetal" style="grid-column:15;grid-row:2">
-            <small>7</small><b>N</b><span>Nitrogen</span>
-        </div>
-        <div class="element nonmetal" style="grid-column:16;grid-row:2">
-            <small>8</small><b>O</b><span>Oxygen</span>
-        </div>
-        <div class="element halogen" style="grid-column:17;grid-row:2">
-            <small>9</small><b>F</b><span>Fluorine</span>
-        </div>
-        <div class="element noble" style="grid-column:18;grid-row:2">
-            <small>10</small><b>Ne</b><span>Neon</span>
-        </div>
+    <section class="table-section" id="lanthanoids" aria-labelledby="lan-title">
+      <h2 id="lan-title">Lanthanoids <span class="range">57–71</span></h2>
+      <div class="scroller" tabindex="0" role="region" aria-label="Lanthanoids, scrollable">
+        <ol class="special-row" start="57">
+          <li class="element lanth" aria-label="Lanthanum, atomic number 57, lanthanoid" title="Lanthanum, atomic number 57, lanthanoid"><small aria-hidden="true">57</small><b aria-hidden="true">La</b><span aria-hidden="true">Lanthanum</span></li>
+          <li class="element lanth" aria-label="Cerium, atomic number 58, lanthanoid" title="Cerium, atomic number 58, lanthanoid"><small aria-hidden="true">58</small><b aria-hidden="true">Ce</b><span aria-hidden="true">Cerium</span></li>
+          <li class="element lanth" aria-label="Praseodymium, atomic number 59, lanthanoid" title="Praseodymium, atomic number 59, lanthanoid"><small aria-hidden="true">59</small><b aria-hidden="true">Pr</b><span aria-hidden="true">Praseodymium</span></li>
+          <li class="element lanth" aria-label="Neodymium, atomic number 60, lanthanoid" title="Neodymium, atomic number 60, lanthanoid"><small aria-hidden="true">60</small><b aria-hidden="true">Nd</b><span aria-hidden="true">Neodymium</span></li>
+          <li class="element lanth" aria-label="Promethium, atomic number 61, lanthanoid" title="Promethium, atomic number 61, lanthanoid"><small aria-hidden="true">61</small><b aria-hidden="true">Pm</b><span aria-hidden="true">Promethium</span></li>
+          <li class="element lanth" aria-label="Samarium, atomic number 62, lanthanoid" title="Samarium, atomic number 62, lanthanoid"><small aria-hidden="true">62</small><b aria-hidden="true">Sm</b><span aria-hidden="true">Samarium</span></li>
+          <li class="element lanth" aria-label="Europium, atomic number 63, lanthanoid" title="Europium, atomic number 63, lanthanoid"><small aria-hidden="true">63</small><b aria-hidden="true">Eu</b><span aria-hidden="true">Europium</span></li>
+          <li class="element lanth" aria-label="Gadolinium, atomic number 64, lanthanoid" title="Gadolinium, atomic number 64, lanthanoid"><small aria-hidden="true">64</small><b aria-hidden="true">Gd</b><span aria-hidden="true">Gadolinium</span></li>
+          <li class="element lanth" aria-label="Terbium, atomic number 65, lanthanoid" title="Terbium, atomic number 65, lanthanoid"><small aria-hidden="true">65</small><b aria-hidden="true">Tb</b><span aria-hidden="true">Terbium</span></li>
+          <li class="element lanth" aria-label="Dysprosium, atomic number 66, lanthanoid" title="Dysprosium, atomic number 66, lanthanoid"><small aria-hidden="true">66</small><b aria-hidden="true">Dy</b><span aria-hidden="true">Dysprosium</span></li>
+          <li class="element lanth" aria-label="Holmium, atomic number 67, lanthanoid" title="Holmium, atomic number 67, lanthanoid"><small aria-hidden="true">67</small><b aria-hidden="true">Ho</b><span aria-hidden="true">Holmium</span></li>
+          <li class="element lanth" aria-label="Erbium, atomic number 68, lanthanoid" title="Erbium, atomic number 68, lanthanoid"><small aria-hidden="true">68</small><b aria-hidden="true">Er</b><span aria-hidden="true">Erbium</span></li>
+          <li class="element lanth" aria-label="Thulium, atomic number 69, lanthanoid" title="Thulium, atomic number 69, lanthanoid"><small aria-hidden="true">69</small><b aria-hidden="true">Tm</b><span aria-hidden="true">Thulium</span></li>
+          <li class="element lanth" aria-label="Ytterbium, atomic number 70, lanthanoid" title="Ytterbium, atomic number 70, lanthanoid"><small aria-hidden="true">70</small><b aria-hidden="true">Yb</b><span aria-hidden="true">Ytterbium</span></li>
+          <li class="element lanth" aria-label="Lutetium, atomic number 71, lanthanoid" title="Lutetium, atomic number 71, lanthanoid"><small aria-hidden="true">71</small><b aria-hidden="true">Lu</b><span aria-hidden="true">Lutetium</span></li>
+        </ol>
+      </div>
+    </section>
 
-        <!-- Period 3 -->
-        <div class="element alkali" style="grid-column:1;grid-row:3">
-            <small>11</small><b>Na</b><span>Sodium</span>
-        </div>
-        <div class="element alkaline" style="grid-column:2;grid-row:3">
-            <small>12</small><b>Mg</b><span>Magnesium</span>
-        </div>
-        <div class="element post" style="grid-column:13;grid-row:3">
-            <small>13</small><b>Al</b><span>Aluminium</span>
-        </div>
-        <div class="element metalloid" style="grid-column:14;grid-row:3">
-            <small>14</small><b>Si</b><span>Silicon</span>
-        </div>
-        <div class="element nonmetal" style="grid-column:15;grid-row:3">
-            <small>15</small><b>P</b><span>Phosphorus</span>
-        </div>
-        <div class="element nonmetal" style="grid-column:16;grid-row:3">
-            <small>16</small><b>S</b><span>Sulfur</span>
-        </div>
-        <div class="element halogen" style="grid-column:17;grid-row:3">
-            <small>17</small><b>Cl</b><span>Chlorine</span>
-        </div>
-        <div class="element noble" style="grid-column:18;grid-row:3">
-            <small>18</small><b>Ar</b><span>Argon</span>
-        </div>
+    <section class="table-section" id="actinoids" aria-labelledby="act-title">
+      <h2 id="act-title">Actinoids <span class="range">89–103</span></h2>
+      <div class="scroller" tabindex="0" role="region" aria-label="Actinoids, scrollable">
+        <ol class="special-row" start="89">
+          <li class="element actin" aria-label="Actinium, atomic number 89, actinoid" title="Actinium, atomic number 89, actinoid"><small aria-hidden="true">89</small><b aria-hidden="true">Ac</b><span aria-hidden="true">Actinium</span></li>
+          <li class="element actin" aria-label="Thorium, atomic number 90, actinoid" title="Thorium, atomic number 90, actinoid"><small aria-hidden="true">90</small><b aria-hidden="true">Th</b><span aria-hidden="true">Thorium</span></li>
+          <li class="element actin" aria-label="Protactinium, atomic number 91, actinoid" title="Protactinium, atomic number 91, actinoid"><small aria-hidden="true">91</small><b aria-hidden="true">Pa</b><span aria-hidden="true">Protactinium</span></li>
+          <li class="element actin" aria-label="Uranium, atomic number 92, actinoid" title="Uranium, atomic number 92, actinoid"><small aria-hidden="true">92</small><b aria-hidden="true">U</b><span aria-hidden="true">Uranium</span></li>
+          <li class="element actin" aria-label="Neptunium, atomic number 93, actinoid" title="Neptunium, atomic number 93, actinoid"><small aria-hidden="true">93</small><b aria-hidden="true">Np</b><span aria-hidden="true">Neptunium</span></li>
+          <li class="element actin" aria-label="Plutonium, atomic number 94, actinoid" title="Plutonium, atomic number 94, actinoid"><small aria-hidden="true">94</small><b aria-hidden="true">Pu</b><span aria-hidden="true">Plutonium</span></li>
+          <li class="element actin" aria-label="Americium, atomic number 95, actinoid" title="Americium, atomic number 95, actinoid"><small aria-hidden="true">95</small><b aria-hidden="true">Am</b><span aria-hidden="true">Americium</span></li>
+          <li class="element actin" aria-label="Curium, atomic number 96, actinoid" title="Curium, atomic number 96, actinoid"><small aria-hidden="true">96</small><b aria-hidden="true">Cm</b><span aria-hidden="true">Curium</span></li>
+          <li class="element actin" aria-label="Berkelium, atomic number 97, actinoid" title="Berkelium, atomic number 97, actinoid"><small aria-hidden="true">97</small><b aria-hidden="true">Bk</b><span aria-hidden="true">Berkelium</span></li>
+          <li class="element actin" aria-label="Californium, atomic number 98, actinoid" title="Californium, atomic number 98, actinoid"><small aria-hidden="true">98</small><b aria-hidden="true">Cf</b><span aria-hidden="true">Californium</span></li>
+          <li class="element actin" aria-label="Einsteinium, atomic number 99, actinoid" title="Einsteinium, atomic number 99, actinoid"><small aria-hidden="true">99</small><b aria-hidden="true">Es</b><span aria-hidden="true">Einsteinium</span></li>
+          <li class="element actin" aria-label="Fermium, atomic number 100, actinoid" title="Fermium, atomic number 100, actinoid"><small aria-hidden="true">100</small><b aria-hidden="true">Fm</b><span aria-hidden="true">Fermium</span></li>
+          <li class="element actin" aria-label="Mendelevium, atomic number 101, actinoid" title="Mendelevium, atomic number 101, actinoid"><small aria-hidden="true">101</small><b aria-hidden="true">Md</b><span aria-hidden="true">Mendelevium</span></li>
+          <li class="element actin" aria-label="Nobelium, atomic number 102, actinoid" title="Nobelium, atomic number 102, actinoid"><small aria-hidden="true">102</small><b aria-hidden="true">No</b><span aria-hidden="true">Nobelium</span></li>
+          <li class="element actin" aria-label="Lawrencium, atomic number 103, actinoid" title="Lawrencium, atomic number 103, actinoid"><small aria-hidden="true">103</small><b aria-hidden="true">Lr</b><span aria-hidden="true">Lawrencium</span></li>
+        </ol>
+      </div>
+    </section>
+  </main>
 
-        <!-- Period 4 -->
-        <div class="element alkali" style="grid-column:1;grid-row:4">
-            <small>19</small><b>K</b><span>Potassium</span>
-        </div>
-        <div class="element alkaline" style="grid-column:2;grid-row:4">
-            <small>20</small><b>Ca</b><span>Calcium</span>
-        </div>
-        <div class="element transition" style="grid-column:3;grid-row:4">
-            <small>21</small><b>Sc</b><span>Scandium</span>
-        </div>
-        <div class="element transition" style="grid-column:4;grid-row:4">
-            <small>22</small><b>Ti</b><span>Titanium</span>
-        </div>
-        <div class="element transition" style="grid-column:5;grid-row:4">
-            <small>23</small><b>V</b><span>Vanadium</span>
-        </div>
-        <div class="element transition" style="grid-column:6;grid-row:4">
-            <small>24</small><b>Cr</b><span>Chromium</span>
-        </div>
-        <div class="element transition" style="grid-column:7;grid-row:4">
-            <small>25</small><b>Mn</b><span>Manganese</span>
-        </div>
-        <div class="element transition" style="grid-column:8;grid-row:4">
-            <small>26</small><b>Fe</b><span>Iron</span>
-        </div>
-        <div class="element transition" style="grid-column:9;grid-row:4">
-            <small>27</small><b>Co</b><span>Cobalt</span>
-        </div>
-        <div class="element transition" style="grid-column:10;grid-row:4">
-            <small>28</small><b>Ni</b><span>Nickel</span>
-        </div>
-        <div class="element transition" style="grid-column:11;grid-row:4">
-            <small>29</small><b>Cu</b><span>Copper</span>
-        </div>
-        <div class="element transition" style="grid-column:12;grid-row:4">
-            <small>30</small><b>Zn</b><span>Zinc</span>
-        </div>
-        <div class="element post" style="grid-column:13;grid-row:4">
-            <small>31</small><b>Ga</b><span>Gallium</span>
-        </div>
-        <div class="element metalloid" style="grid-column:14;grid-row:4">
-            <small>32</small><b>Ge</b><span>Germanium</span>
-        </div>
-        <div class="element metalloid" style="grid-column:15;grid-row:4">
-            <small>33</small><b>As</b><span>Arsenic</span>
-        </div>
-        <div class="element nonmetal" style="grid-column:16;grid-row:4">
-            <small>34</small><b>Se</b><span>Selenium</span>
-        </div>
-        <div class="element halogen" style="grid-column:17;grid-row:4">
-            <small>35</small><b>Br</b><span>Bromine</span>
-        </div>
-        <div class="element noble" style="grid-column:18;grid-row:4">
-            <small>36</small><b>Kr</b><span>Krypton</span>
-        </div>
-
-        <!-- Period 5 -->
-        <div class="element alkali" style="grid-column:1;grid-row:5">
-            <small>37</small><b>Rb</b><span>Rubidium</span>
-        </div>
-        <div class="element alkaline" style="grid-column:2;grid-row:5">
-            <small>38</small><b>Sr</b><span>Strontium</span>
-        </div>
-        <div class="element transition" style="grid-column:3;grid-row:5">
-            <small>39</small><b>Y</b><span>Yttrium</span>
-        </div>
-        <div class="element transition" style="grid-column:4;grid-row:5">
-            <small>40</small><b>Zr</b><span>Zirconium</span>
-        </div>
-        <div class="element transition" style="grid-column:5;grid-row:5">
-            <small>41</small><b>Nb</b><span>Niobium</span>
-        </div>
-        <div class="element transition" style="grid-column:6;grid-row:5">
-            <small>42</small><b>Mo</b><span>Molybdenum</span>
-        </div>
-        <div class="element transition" style="grid-column:7;grid-row:5">
-            <small>43</small><b>Tc</b><span>Technetium</span>
-        </div>
-        <div class="element transition" style="grid-column:8;grid-row:5">
-            <small>44</small><b>Ru</b><span>Ruthenium</span>
-        </div>
-        <div class="element transition" style="grid-column:9;grid-row:5">
-            <small>45</small><b>Rh</b><span>Rhodium</span>
-        </div>
-        <div class="element transition" style="grid-column:10;grid-row:5">
-            <small>46</small><b>Pd</b><span>Palladium</span>
-        </div>
-        <div class="element transition" style="grid-column:11;grid-row:5">
-            <small>47</small><b>Ag</b><span>Silver</span>
-        </div>
-        <div class="element transition" style="grid-column:12;grid-row:5">
-            <small>48</small><b>Cd</b><span>Cadmium</span>
-        </div>
-        <div class="element post" style="grid-column:13;grid-row:5">
-            <small>49</small><b>In</b><span>Indium</span>
-        </div>
-        <div class="element post" style="grid-column:14;grid-row:5">
-            <small>50</small><b>Sn</b><span>Tin</span>
-        </div>
-        <div class="element metalloid" style="grid-column:15;grid-row:5">
-            <small>51</small><b>Sb</b><span>Antimony</span>
-        </div>
-        <div class="element metalloid" style="grid-column:16;grid-row:5">
-            <small>52</small><b>Te</b><span>Tellurium</span>
-        </div>
-        <div class="element halogen" style="grid-column:17;grid-row:5">
-            <small>53</small><b>I</b><span>Iodine</span>
-        </div>
-        <div class="element noble" style="grid-column:18;grid-row:5">
-            <small>54</small><b>Xe</b><span>Xenon</span>
-        </div>
-
-        <!-- Period 6 -->
-        <div class="element alkali" style="grid-column:1;grid-row:6">
-            <small>55</small><b>Cs</b><span>Cesium</span>
-        </div>
-        <div class="element alkaline" style="grid-column:2;grid-row:6">
-            <small>56</small><b>Ba</b><span>Barium</span>
-        </div>
-        <div class="element lanth" style="grid-column:3;grid-row:6">
-            <small>57-71</small><b>La-Lu</b><span>Lanth.</span>
-        </div>
-        <div class="element transition" style="grid-column:4;grid-row:6">
-            <small>72</small><b>Hf</b><span>Hafnium</span>
-        </div>
-        <div class="element transition" style="grid-column:5;grid-row:6">
-            <small>73</small><b>Ta</b><span>Tantalum</span>
-        </div>
-        <div class="element transition" style="grid-column:6;grid-row:6">
-            <small>74</small><b>W</b><span>Tungsten</span>
-        </div>
-        <div class="element transition" style="grid-column:7;grid-row:6">
-            <small>75</small><b>Re</b><span>Rhenium</span>
-        </div>
-        <div class="element transition" style="grid-column:8;grid-row:6">
-            <small>76</small><b>Os</b><span>Osmium</span>
-        </div>
-        <div class="element transition" style="grid-column:9;grid-row:6">
-            <small>77</small><b>Ir</b><span>Iridium</span>
-        </div>
-        <div class="element transition" style="grid-column:10;grid-row:6">
-            <small>78</small><b>Pt</b><span>Platinum</span>
-        </div>
-        <div class="element transition" style="grid-column:11;grid-row:6">
-            <small>79</small><b>Au</b><span>Gold</span>
-        </div>
-        <div class="element transition" style="grid-column:12;grid-row:6">
-            <small>80</small><b>Hg</b><span>Mercury</span>
-        </div>
-        <div class="element post" style="grid-column:13;grid-row:6">
-            <small>81</small><b>Tl</b><span>Thallium</span>
-        </div>
-        <div class="element post" style="grid-column:14;grid-row:6">
-            <small>82</small><b>Pb</b><span>Lead</span>
-        </div>
-        <div class="element post" style="grid-column:15;grid-row:6">
-            <small>83</small><b>Bi</b><span>Bismuth</span>
-        </div>
-        <div class="element post" style="grid-column:16;grid-row:6">
-            <small>84</small><b>Po</b><span>Polonium</span>
-        </div>
-        <div class="element halogen" style="grid-column:17;grid-row:6">
-            <small>85</small><b>At</b><span>Astatine</span>
-        </div>
-        <div class="element noble" style="grid-column:18;grid-row:6">
-            <small>86</small><b>Rn</b><span>Radon</span>
-        </div>
-
-        <!-- Period 7 -->
-        <div class="element alkali" style="grid-column:1;grid-row:7">
-            <small>87</small><b>Fr</b><span>Francium</span>
-        </div>
-        <div class="element alkaline" style="grid-column:2;grid-row:7">
-            <small>88</small><b>Ra</b><span>Radium</span>
-        </div>
-        <div class="element actin" style="grid-column:3;grid-row:7">
-            <small>89-103</small><b>Ac-Lr</b><span>Actin.</span>
-        </div>
-        <div class="element transition" style="grid-column:4;grid-row:7">
-            <small>104</small><b>Rf</b><span>Rutherfordium</span>
-        </div>
-        <div class="element transition" style="grid-column:5;grid-row:7">
-            <small>105</small><b>Db</b><span>Dubnium</span>
-        </div>
-        <div class="element transition" style="grid-column:6;grid-row:7">
-            <small>106</small><b>Sg</b><span>Seaborgium</span>
-        </div>
-        <div class="element transition" style="grid-column:7;grid-row:7">
-            <small>107</small><b>Bh</b><span>Bohrium</span>
-        </div>
-        <div class="element transition" style="grid-column:8;grid-row:7">
-            <small>108</small><b>Hs</b><span>Hassium</span>
-        </div>
-        <div class="element transition" style="grid-column:9;grid-row:7">
-            <small>109</small><b>Mt</b><span>Meitnerium</span>
-        </div>
-        <div class="element transition" style="grid-column:10;grid-row:7">
-            <small>110</small><b>Ds</b><span>Darmstadtium</span>
-        </div>
-        <div class="element transition" style="grid-column:11;grid-row:7">
-            <small>111</small><b>Rg</b><span>Roentgenium</span>
-        </div>
-        <div class="element transition" style="grid-column:12;grid-row:7">
-            <small>112</small><b>Cn</b><span>Copernicium</span>
-        </div>
-        <div class="element post" style="grid-column:13;grid-row:7">
-            <small>113</small><b>Nh</b><span>Nihonium</span>
-        </div>
-        <div class="element post" style="grid-column:14;grid-row:7">
-            <small>114</small><b>Fl</b><span>Flerovium</span>
-        </div>
-        <div class="element post" style="grid-column:15;grid-row:7">
-            <small>115</small><b>Mc</b><span>Moscovium</span>
-        </div>
-        <div class="element post" style="grid-column:16;grid-row:7">
-            <small>116</small><b>Lv</b><span>Livermorium</span>
-        </div>
-        <div class="element halogen" style="grid-column:17;grid-row:7">
-            <small>117</small><b>Ts</b><span>Tennessine</span>
-        </div>
-        <div class="element noble" style="grid-column:18;grid-row:7">
-            <small>118</small><b>Og</b><span>Oganesson</span>
-        </div>
-
-    </div>
-
-    <h2>Lanthanoids</h2>
-    <div class="special-row">
-        <div class="element lanth"><small>57</small><b>La</b><span>Lanthanum</span></div>
-        <div class="element lanth"><small>58</small><b>Ce</b><span>Cerium</span></div>
-        <div class="element lanth"><small>59</small><b>Pr</b><span>Praseodymium</span></div>
-        <div class="element lanth"><small>60</small><b>Nd</b><span>Neodymium</span></div>
-        <div class="element lanth"><small>61</small><b>Pm</b><span>Promethium</span></div>
-        <div class="element lanth"><small>62</small><b>Sm</b><span>Samarium</span></div>
-        <div class="element lanth"><small>63</small><b>Eu</b><span>Europium</span></div>
-        <div class="element lanth"><small>64</small><b>Gd</b><span>Gadolinium</span></div>
-        <div class="element lanth"><small>65</small><b>Tb</b><span>Terbium</span></div>
-        <div class="element lanth"><small>66</small><b>Dy</b><span>Dysprosium</span></div>
-        <div class="element lanth"><small>67</small><b>Ho</b><span>Holmium</span></div>
-        <div class="element lanth"><small>68</small><b>Er</b><span>Erbium</span></div>
-        <div class="element lanth"><small>69</small><b>Tm</b><span>Thulium</span></div>
-        <div class="element lanth"><small>70</small><b>Yb</b><span>Ytterbium</span></div>
-        <div class="element lanth"><small>71</small><b>Lu</b><span>Lutetium</span></div>
-    </div>
-
-    <h2>Actinoids</h2>
-    <div class="special-row">
-        <div class="element actin"><small>89</small><b>Ac</b><span>Actinium</span></div>
-        <div class="element actin"><small>90</small><b>Th</b><span>Thorium</span></div>
-        <div class="element actin"><small>91</small><b>Pa</b><span>Protactinium</span></div>
-        <div class="element actin"><small>92</small><b>U</b><span>Uranium</span></div>
-        <div class="element actin"><small>93</small><b>Np</b><span>Neptunium</span></div>
-        <div class="element actin"><small>94</small><b>Pu</b><span>Plutonium</span></div>
-        <div class="element actin"><small>95</small><b>Am</b><span>Americium</span></div>
-        <div class="element actin"><small>96</small><b>Cm</b><span>Curium</span></div>
-        <div class="element actin"><small>97</small><b>Bk</b><span>Berkelium</span></div>
-        <div class="element actin"><small>98</small><b>Cf</b><span>Californium</span></div>
-        <div class="element actin"><small>99</small><b>Es</b><span>Einsteinium</span></div>
-        <div class="element actin"><small>100</small><b>Fm</b><span>Fermium</span></div>
-        <div class="element actin"><small>101</small><b>Md</b><span>Mendelevium</span></div>
-        <div class="element actin"><small>102</small><b>No</b><span>Nobelium</span></div>
-        <div class="element actin"><small>103</small><b>Lr</b><span>Lawrencium</span></div>
-    </div>
-
+  <footer class="site-footer">
+    <p>Built with HTML and CSS by <a href="https://github.com/Hassan123advani">Hassan Advani</a>.</p>
+  </footer>
 </body>
 </html>
